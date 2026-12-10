@@ -1,0 +1,22 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Scholarly OpenAlex & Crossref Radar Output",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "title": "Run Summary (JSON)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    },
+    "brief": {
+      "type": "string",
+      "title": "Scholarly Research Brief (Markdown)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SCHOLARLY_RESEARCH_BRIEF.md"
+    },
+    "records": {
+      "type": "string",
+      "title": "Normalized Scholarly Papers & Citations Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

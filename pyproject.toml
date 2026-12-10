@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scholarly-openalex-crossref-radar-mcp"
+version = "0.1.0"
+description = "Zero-CAPTCHA Academic Papers, Citations, FWCI, Open-Access PDF & Funder Radar querying official OpenAlex and Crossref APIs with Zero-PII institutional normalization and Hosted/Stdio MCP support."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+  {name = "DevPulse Labs"}
+]
+keywords = [
+  "openalex",
+  "crossref",
+  "scholarly-papers",
+  "citations",
+  "fwci",
+  "funders",
+  "open-access",
+  "bibliometrics",
+  "mcp",
+  "apify"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Topic :: Internet :: WWW/HTTP"
+]
+dependencies = []
+
+[project.optional-dependencies]
+apify = ["apify>=2.0.0,<4.0.0"]
+
+[project.urls]
+Homepage = "https://github.com/allengoldon/scholarly-openalex-crossref-radar-mcp"
+Repository = "https://github.com/allengoldon/scholarly-openalex-crossref-radar-mcp"
+Issues = "https://github.com/allengoldon/scholarly-openalex-crossref-radar-mcp/issues"
+Catalog = "https://apify.com/devpulse_labs"
+
+[project.scripts]
+scholarly-openalex-crossref-radar-mcp = "src.main:main"
+scholarly-radar-mcp = "src.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]

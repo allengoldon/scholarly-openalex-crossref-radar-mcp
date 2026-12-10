@@ -1,0 +1,163 @@
+{
+  "title": "Zero-CAPTCHA Scholarly OpenAlex & Crossref Radar Input",
+  "description": "Query official unauthenticated scholarly JSON APIs (OpenAlex /works, /authors, /institutions, /funders and Crossref /works) to normalize DOI, citations, citation velocity, FWCI/percentile impact score, open-access PDF URL, primary topic, funder grants, and institutional affiliations with Zero-PII compliance.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "Research Topic / Search Query",
+      "type": "string",
+      "description": "Keyword or phrase to search across scholarly works, authors, institutions, or funders (for example: 'attention is all you need', 'CRISPR Cas9', 'foundation models').",
+      "editor": "textfield",
+      "default": "foundation models",
+      "prefill": "foundation models"
+    },
+    "doi": {
+      "title": "Exact DOI Lookup (Optional)",
+      "type": "string",
+      "description": "Optional specific DOI or doi.org URL (for example: '10.48550/arxiv.1706.03762'). When set, fetches exact DOI metadata from OpenAlex and Crossref.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "entityType": {
+      "title": "Primary Target Resource",
+      "type": "string",
+      "description": "Query scholarly 'works' (OpenAlex + Crossref, default), or OpenAlex entity directories: 'authors', 'institutions', or 'funders'.",
+      "editor": "select",
+      "enum": [
+        "works",
+        "authors",
+        "institutions",
+        "funders"
+      ],
+      "default": "works"
+    },
+    "sources": {
+      "title": "Official Scholarly APIs",
+      "type": "array",
+      "description": "Official unauthenticated scholarly JSON APIs to query for works: 'openalex' and/or 'crossref'.",
+      "editor": "stringList",
+      "default": [
+        "openalex",
+        "crossref"
+      ],
+      "prefill": [
+        "openalex",
+        "crossref"
+      ]
+    },
+    "funderQuery": {
+      "title": "Optional Funder Lookup (OpenAlex /funders)",
+      "type": "string",
+      "description": "Optional funder name to resolve via OpenAlex /funders (for example: 'National Science Foundation', 'Wellcome Trust') and enrich SCHOLARLY_RESEARCH_BRIEF.md.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "institutionQuery": {
+      "title": "Optional Institution Lookup (OpenAlex /institutions)",
+      "type": "string",
+      "description": "Optional institution name to resolve via OpenAlex /institutions (for example: 'MIT', 'Stanford University') and enrich SCHOLARLY_RESEARCH_BRIEF.md.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "authorQuery": {
+      "title": "Optional Author Lookup (OpenAlex /authors)",
+      "type": "string",
+      "description": "Optional scholar name to resolve via OpenAlex /authors (public bibliometrics & institutional affiliations only; zero personal contact PII).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "minYear": {
+      "title": "Minimum Publication Year",
+      "type": "integer",
+      "description": "Optional earliest publication year filter (for example: 2020). Set to 0 for no lower bound.",
+      "editor": "number",
+      "minimum": 0,
+      "default": 0
+    },
+    "maxYear": {
+      "title": "Maximum Publication Year",
+      "type": "integer",
+      "description": "Optional latest publication year filter (for example: 2026). Set to 0 for no upper bound.",
+      "editor": "number",
+      "minimum": 0,
+      "default": 0
+    },
+    "minCitations": {
+      "title": "Minimum Citation Count",
+      "type": "integer",
+      "description": "Filter out works/entities below this citation threshold.",
+      "editor": "number",
+      "minimum": 0,
+      "default": 0
+    },
+    "openAccessOnly": {
+      "title": "Require Open-Access / PDF Link",
+      "type": "boolean",
+      "description": "When true, emit only open-access works with verified OA status or OA PDF URL.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "hasFunderOnly": {
+      "title": "Require Funder / Grant Metadata",
+      "type": "boolean",
+      "description": "When true, emit only works with normalized funder or grant award metadata.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "deduplicateDoi": {
+      "title": "Merge Canonical DOIs Across OpenAlex & Crossref",
+      "type": "boolean",
+      "description": "When true, merge matching DOIs across OpenAlex and Crossref into unified, cross-verified records.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "sortBy": {
+      "title": "Ranking Sort Order",
+      "type": "string",
+      "description": "Sort normalized works by impact_score_desc, citation_velocity_desc, citations_desc, fwci_desc, or year_desc.",
+      "editor": "select",
+      "enum": [
+        "impact_score_desc",
+        "citation_velocity_desc",
+        "citations_desc",
+        "fwci_desc",
+        "year_desc"
+      ],
+      "default": "impact_score_desc"
+    },
+    "maxResults": {
+      "title": "Max Normalized Records to Emit",
+      "type": "integer",
+      "description": "Maximum normalized scholarly records emitted to the dataset (1-100).",
+      "editor": "number",
+      "default": 20,
+      "prefill": 20,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "politeEmail": {
+      "title": "Polite Mailto Contact (Optional)",
+      "type": "string",
+      "description": "Optional technical contact email sent in Crossref/OpenAlex polite User-Agent and mailto query parameter (defaults to package contact).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "userAgent": {
+      "title": "Custom Descriptive User-Agent",
+      "type": "string",
+      "description": "Optional descriptive User-Agent header for official scholarly API requests.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "maxBudgetCents": {
+      "title": "Optional Budget Cap (USD Cents)",
+      "type": "integer",
+      "description": "Optional soft budget cap in US cents (for example: 25 means $0.25). Leave at 0 to inherit Apify platform spending limits.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    }
+  },
+  "required": []
+}

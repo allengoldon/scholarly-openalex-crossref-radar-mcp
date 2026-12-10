@@ -1,0 +1,93 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Normalized Scholarly Papers, Citations & Funder Signals",
+      "transformation": {
+        "fields": [
+          "doi",
+          "title",
+          "publication_year",
+          "citation_count",
+          "citations_per_year_velocity",
+          "fwci",
+          "citation_percentile",
+          "impact_score",
+          "impact_tier",
+          "is_open_access",
+          "open_access_pdf_url",
+          "primary_topic",
+          "funder_names_label",
+          "institution_names_label",
+          "source_feeds_label"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "doi": {
+            "label": "DOI",
+            "format": "text"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "publication_year": {
+            "label": "Year",
+            "format": "number"
+          },
+          "citation_count": {
+            "label": "Citations",
+            "format": "number"
+          },
+          "citations_per_year_velocity": {
+            "label": "Citations / Yr",
+            "format": "number"
+          },
+          "fwci": {
+            "label": "FWCI",
+            "format": "number"
+          },
+          "citation_percentile": {
+            "label": "Percentile",
+            "format": "number"
+          },
+          "impact_score": {
+            "label": "Impact Score",
+            "format": "number"
+          },
+          "impact_tier": {
+            "label": "Impact Tier",
+            "format": "text"
+          },
+          "is_open_access": {
+            "label": "Open Access",
+            "format": "boolean"
+          },
+          "open_access_pdf_url": {
+            "label": "OA PDF URL",
+            "format": "link"
+          },
+          "primary_topic": {
+            "label": "Primary Topic",
+            "format": "text"
+          },
+          "funder_names_label": {
+            "label": "Funders",
+            "format": "text"
+          },
+          "institution_names_label": {
+            "label": "Institutions",
+            "format": "text"
+          },
+          "source_feeds_label": {
+            "label": "Sources",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

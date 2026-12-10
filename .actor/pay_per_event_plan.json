@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "currency": "USD",
+  "pricingModel": "PAY_PER_EVENT",
+  "events": [
+    {
+      "eventName": "actor-start",
+      "title": "Actor Run Start",
+      "description": "Charged once when a Scholarly OpenAlex & Crossref Radar run initializes.",
+      "priceUsd": 0.005,
+      "priceMicroUsd": 5000
+    },
+    {
+      "eventName": "scholarly-api-query",
+      "title": "Official Scholarly API Query",
+      "description": "Charged per official unauthenticated scholarly JSON API request executed against OpenAlex (/works, /authors, /institutions, /funders) or Crossref (/works).",
+      "priceUsd": 0.006,
+      "priceMicroUsd": 6000
+    },
+    {
+      "eventName": "paper-record-emitted",
+      "title": "Normalized Scholarly Record Emitted",
+      "description": "Charged per Zero-PII scrubbed, normalized, impact-scored scholarly paper or entity record emitted.",
+      "priceUsd": 0.002,
+      "priceMicroUsd": 2000
+    }
+  ]
+}
