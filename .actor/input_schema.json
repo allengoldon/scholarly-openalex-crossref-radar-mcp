@@ -30,7 +30,8 @@
         "institutions",
         "funders"
       ],
-      "default": "works"
+      "default": "works",
+      "prefill": "works"
     },
     "sources": {
       "title": "Official Scholarly APIs",
@@ -124,7 +125,8 @@
         "fwci_desc",
         "year_desc"
       ],
-      "default": "impact_score_desc"
+      "default": "impact_score_desc",
+      "prefill": "impact_score_desc"
     },
     "maxResults": {
       "title": "Max Normalized Records to Emit",

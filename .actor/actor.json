@@ -13,5 +13,15 @@
   "storages": {
     "dataset": "./dataset_schema.json"
   },
-  "dockerfile": "../Dockerfile"
+  "dockerfile": "../Dockerfile",
+  "seoTitle": "OpenAlex & Crossref Academic Papers Citation MCP",
+  "seoDescription": "Zero-CAPTCHA academic paper, DOI citation, FWCI impact, and funder grant MCP querying official OpenAlex and Crossref APIs with open-access PDFs. Zero config.",
+  "categories": [
+    "MCP_SERVER",
+    "AI",
+    "AGENTS",
+    "OPEN_SOURCE"
+  ],
+  "readme": "../README.md",
+  "webServerMcpPath": "/mcp"
 }
