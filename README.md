@@ -2,6 +2,12 @@
 
 Query strictly official unauthenticated scholarly JSON APIs (**OpenAlex `/works`, `/authors`, `/institutions`, `/funders`** and **Crossref `/works`**) with a polite `mailto` User-Agent, **Zero scraping**, **Zero CAPTCHA**, and **Zero-PII institutional scrubbing** — packaged as an **Apify Store Actor (Pay-Per-Event)**, zero-dependency Python CLI, and **Hosted/Stdio Model Context Protocol (MCP) Server** (`uvx` zero-clone ready).
 
+> **Run 24×7 Hosted or Upgrade Your Workflow:**
+> - **Run Hosted on Apify Store / Cloud MCP:** [Apify Store (`devpulse_labs/scholarly-openalex-crossref-radar-mcp`)](https://apify.com/devpulse_labs/scholarly-openalex-crossref-radar-mcp) · [One-Click Hosted MCP (`mcp.apify.com`)](https://mcp.apify.com/?actors=devpulse_labs/scholarly-openalex-crossref-radar-mcp) · [GitHub Source](https://github.com/allengoldon/scholarly-openalex-crossref-radar-mcp)
+> - **Ship Production Zero-Dependency MCP Servers Faster?** → [**MCP Production Starter Kit ($29 Solo / $49 Team)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) · [**Explore 5 Live White-Label B2B Report Previews**](https://allengoldon.github.io/)
+> - **Get All 10+ Engineering, GEO, DevSecOps & MCP Kits (Save 60%+):** → [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
+> - **Enforce Automated GitHub CI/CD PR Blocking Gates:** → [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate)
+
 Built for **R&D teams, biotech/AI literature monitors, grant & funder intelligence analysts, bibliometric researchers, and autonomous research agents** needing normalized DOI, citation velocity, FWCI/percentile impact scores, open-access PDF URLs, and public institutional metadata.
 
 ---
