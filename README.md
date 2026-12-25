@@ -1,6 +1,6 @@
-# Zero-CAPTCHA Academic Papers, Citations & Funder Radar MCP
+# OpenAlex & Crossref Academic Papers, Citations & Funder Radar MCP
 
-Query strictly official unauthenticated scholarly JSON APIs (**OpenAlex `/works`, `/authors`, `/institutions`, `/funders`** and **Crossref `/works`**) with a polite `mailto` User-Agent, **Zero scraping**, **Zero CAPTCHA**, and **Zero-PII institutional scrubbing** — packaged as an **Apify Store Actor (Pay-Per-Event)**, zero-dependency Python CLI, and **Hosted/Stdio Model Context Protocol (MCP) Server** (`uvx` zero-clone ready).
+Query strictly official unauthenticated scholarly JSON APIs (**OpenAlex `/works`, `/authors`, `/institutions`, `/funders`** and **Crossref `/works`**) with a polite `mailto` User-Agent, **Zero scraping**, **Zero API keys**, and **Zero-PII institutional scrubbing** — packaged as an **Apify Store Actor (Pay-Per-Event)**, zero-dependency Python CLI, and **Hosted/Stdio Model Context Protocol (MCP) Server** (`uvx` zero-clone ready).
 
 > **Run 24×7 Hosted or Upgrade Your Workflow:**
 > - **Run Hosted on Apify Store / Cloud MCP:** [Apify Store (`devpulse_labs/scholarly-openalex-crossref-radar-mcp`)](https://apify.com/devpulse_labs/scholarly-openalex-crossref-radar-mcp) · [One-Click Hosted MCP (`mcp.apify.com`)](https://mcp.apify.com/?actors=devpulse_labs/scholarly-openalex-crossref-radar-mcp) · [GitHub Source](https://github.com/allengoldon/scholarly-openalex-crossref-radar-mcp)
