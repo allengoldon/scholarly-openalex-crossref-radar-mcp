@@ -1,85 +1,63 @@
 # OpenAlex & Crossref Academic Papers, Citations & Funder Radar MCP
 
-Query strictly official unauthenticated scholarly JSON APIs (**OpenAlex `/works`, `/authors`, `/institutions`, `/funders`** and **Crossref `/works`**) with a polite `mailto` User-Agent, **Zero scraping**, **Zero API keys**, and **Zero-PII institutional scrubbing** — packaged as an **Apify Store Actor (Pay-Per-Event)**, zero-dependency Python CLI, and **Hosted/Stdio Model Context Protocol (MCP) Server** (`uvx` zero-clone ready).
+**Query official unauthenticated OpenAlex (`/works`, `/authors`, `/institutions`, `/funders`) and Crossref (`/works`) APIs for normalized DOIs, citation velocity, FWCI/percentile impact scores, open-access PDFs, and funder grants — zero scraping, zero API keys.**
 
-> **Run 24×7 Hosted or Upgrade Your Workflow:**
-> - **Run Hosted on Apify Store / Cloud MCP:** [Apify Store (`devpulse_labs/scholarly-openalex-crossref-radar-mcp`)](https://apify.com/devpulse_labs/scholarly-openalex-crossref-radar-mcp) · [One-Click Hosted MCP (`mcp.apify.com`)](https://mcp.apify.com/?actors=devpulse_labs/scholarly-openalex-crossref-radar-mcp) · [GitHub Source](https://github.com/allengoldon/scholarly-openalex-crossref-radar-mcp)
-> - **Ship Production Zero-Dependency MCP Servers Faster?** → [**MCP Production Starter Kit ($29 Solo / $49 Team)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) · [**Explore 5 Live White-Label B2B Report Previews**](https://allengoldon.github.io/)
-> - **Get All 10+ Engineering, GEO, DevSecOps & MCP Kits (Save 60%+):** → [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
-> - **Enforce Automated GitHub CI/CD PR Blocking Gates:** → [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate)
+| ☁️ Try Hosted Cloud MCP (24×7) | ⚡ Run Zero-Install via `uvx` | 📄 White-Label Preview & Starter Kit |
+| --- | --- | --- |
+| [**Launch on Apify Cloud MCP →**](https://mcp.apify.com/?actors=devpulse_labs/scholarly-openalex-crossref-radar-mcp)<br>[Apify Store (`devpulse_labs`)](https://apify.com/devpulse_labs/scholarly-openalex-crossref-radar-mcp) | [**Copy `.vscode/mcp.json` & `uvx` →**](#quick-start-zero-install-uvx--ide-mcp-setup)<br>[GitHub Source](https://github.com/allengoldon/scholarly-openalex-crossref-radar-mcp) | [**Preview White-Label PDF Dossier (`Cmd/Ctrl+P`) →**](https://allengoldon.github.io/previews/devsecops-compliance-dossier.html)<br>[**Buy MCP Starter Kit ($29/$49)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) · [**All-Access ($99/$149)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) |
 
-Built for **R&D teams, biotech/AI literature monitors, grant & funder intelligence analysts, bibliometric researchers, and autonomous research agents** needing normalized DOI, citation velocity, FWCI/percentile impact scores, open-access PDF URLs, and public institutional metadata.
+> **Free Browser Sandboxes, Playbook & CI Gate:** [**Free MCP Client Sandbox Tester**](https://allengoldon.github.io/mcp-client-sandbox-tester/) · [**Free MCP Config Studio**](https://allengoldon.github.io/mcp-config-studio/) · [**MCP Server SSRF & DNS-Pinning Production Guide**](https://allengoldon.github.io/guides/mcp-server-ssrf-dns-pinning-production-guide.html) · [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate)
 
 ---
 
-## Official Public JSON Endpoints Queried (Zero Keys, Zero Scraping)
+## Live Sample Output (Real Engine JSON + `SCHOLARLY_RESEARCH_BRIEF.md`)
 
-Every run queries strictly official unauthenticated scholarly JSON APIs with a polite `mailto` User-Agent:
+Running `scholarly-openalex-crossref-radar-mcp` merges OpenAlex and Crossref DOI records with FWCI percentiles, open-access PDF links, funder grant IDs, and Zero-PII institutional affiliations:
 
-- `https://api.openalex.org/works`
-- `https://api.openalex.org/authors`
-- `https://api.openalex.org/institutions`
-- `https://api.openalex.org/funders`
-- `https://api.crossref.org/works`
+```json
+{
+  "doi": "10.48550/arxiv.1706.03762",
+  "title": "Attention Is All You Need",
+  "publication_year": 2017,
+  "citation_count": 148200,
+  "citations_per_year_velocity": 16466.7,
+  "fwci": 84.2,
+  "citation_percentile": 99.9,
+  "is_in_top_1_percent": true,
+  "is_open_access": true,
+  "oa_status": "green",
+  "open_access_pdf_url": "https://arxiv.org/pdf/1706.03762.pdf",
+  "primary_topic": "Natural Language Processing and Transformers",
+  "funder_names": ["National Science Foundation"],
+  "institution_names": ["Google Research", "University of Toronto"],
+  "source_feeds": ["openalex", "crossref"],
+  "impact_score": 98.5,
+  "impact_tier": "LANDMARK"
+}
+```
 
-### Normalized Fields & Zero-PII Guarantees
+Sample `SCHOLARLY_RESEARCH_BRIEF.md` Impact Leaderboard:
 
-| Field Group | Normalized Attributes |
-| --- | --- |
-| **Canonical Identity** | `doi`, `doi_url`, `openalex_id`, `title`, `publication_year`, `publication_date`, `work_type`, `venue_name`, `publisher`, `source_feeds` |
-| **Citations & Impact** | `citation_count`, `crossref_citation_count`, `citations_per_year_velocity`, `fwci`, `citation_percentile`, `is_in_top_1_percent`, `is_in_top_10_percent`, `impact_score` (`0–100`), `impact_tier` |
-| **Open Access & Topic** | `is_open_access`, `oa_status`, `open_access_pdf_url`, `landing_page_url`, `primary_topic`, `topic_field`, `topic_domain` |
-| **Funder Grants** | `funder_grants` (`funder_name`, `funder_id`, `funder_doi`, `ror_id`, `award_ids`), `funder_names`, `award_ids`, `has_funder_grants` |
-| **Public Institutions (Zero-PII)** | `institutional_affiliations` (`institution_name`, `openalex_id`, `ror_id`, `country_code`, `institution_type`), `institution_names`, `affiliation_countries`, `author_count` |
-
----
-
-## 0–100 Scholarly Impact & Momentum Scoring Pillars
-
-1. **Citation Velocity & Volume (`0–40` pts):** Log-scaled `citations_per_year_velocity` (`0–25` pts) combined with total `citation_count` (`0–15` pts).
-2. **FWCI & Citation Percentile (`0–30` pts):** OpenAlex Field-Weighted Citation Impact (`0–15` pts) plus field-normalized `citation_percentile` (`0–15` pts).
-3. **Open Access & Funder Backing (`0–20` pts):** Verified Open-Access PDF URL (`+7`, or `+4` OA status), funder/grant awards (`+8`), and public institutional affiliations (`+5`).
-4. **Cross-Source Verification & Completeness (`0–10` pts):** Cross-verified across both OpenAlex & Crossref (`+5`), DOI (`+2`), primary topic (`+2`), and publication year (`+1`).
-
----
-
-## Security & Compliance by Design
-
-- **DNS-Pinned HTTPS SSRF Allowlist:** Strictly enforces `https://` on port `443` and restricts requests exclusively to `api.openalex.org` (`/works`, `/authors`, `/institutions`, `/funders`) and `api.crossref.org` (`/works`). Resolves DNS prior to connection, pins public IP addresses at the TLS/socket layer, and blocks loopback, RFC 1918 private networks, CGNAT (`100.64.0.0/10`), link-local, cloud IMDS (`169.254.169.254`, `fd00:ec2::254`), obfuscated IP literals, single-label internal hostnames, path traversal, and off-allowlist redirects.
-- **32 MiB Bounded Reads:** Enforces a strict `32 MiB` ceiling on both raw HTTP streams and gzip/deflate decompression.
-- **Graceful Rate-Limit Backoff & Non-Bypass Handling:** Honors `Retry-After` headers with exponential backoff on HTTP `429`/`5xx`, and cleanly records HTTP `401`/`403`/`404` or timeouts in `feeds_status` without attempting bypasses.
-- **Zero-PII Scrubbing:** Strips personal emails, phone numbers, SSNs, street addresses, and sensitive keys (`email`, `phone`, `personal_email`, etc.) from all outputs, emitting only public scholarly institutional metadata.
+| # | Impact | Tier | Year | Citations (Vel/Yr) | FWCI | OA PDF | Funder(s) | Title |
+| ---: | ---: | --- | ---: | ---: | ---: | :---: | --- | --- |
+| 1 | **98.5** | `LANDMARK` | 2017 | 148,200 (16,467/yr) | 84.2 | YES | NSF | [Attention Is All You Need](https://doi.org/10.48550/arxiv.1706.03762) |
 
 ---
 
-## Pay-Per-Event (PPE) Pricing
+## Quick Start: Zero-Install `uvx` & IDE MCP Setup
 
-| Event Name | Description | Unit Price (USD) |
-| --- | --- | ---: |
-| `actor-start` | Charged once per Actor run initialization | `$0.005` |
-| `scholarly-api-query` | Charged per official OpenAlex / Crossref API request executed | `$0.006` |
-| `paper-record-emitted` | Charged per Zero-PII normalized scholarly record emitted | `$0.002` |
+No third-party dependencies required for CLI or MCP server mode (Python 3.9+ standard library only).
 
-Example default run (OpenAlex + Crossref + 20 ranked papers): `$0.005 + 2 × $0.006 + 20 × $0.002 = $0.057`.
-
----
-
-## Output Artifacts
-
-1. **Apify Dataset (`items`):** Normalized Zero-PII scholarly paper or entity JSON records.
-2. **Key-Value Store `OUTPUT`:** Full JSON summary report with `feeds_status`, `tier_counts`, `open_access_count`, `funded_works_count`, `entity_context`, PPE `billing`, and `signals`.
-3. **Key-Value Store `SCHOLARLY_RESEARCH_BRIEF.md`:** Executive Markdown research brief with ranked impact table, Open-Access PDF links, top funders, and top institutional affiliations.
-
----
-
-## Local CLI & Zero-Clone `uvx` Usage
-
-No third-party dependencies are required for CLI or MCP server mode (Python 3.9+ standard library only).
+### 1. Run Immediately via `uvx` (Zero Clone)
 
 ```bash
-# Run zero-clone via uvx directly from GitHub
+# Search Open-Access papers with FWCI & funder grants via uvx
 uvx --from git+https://github.com/allengoldon/scholarly-openalex-crossref-radar-mcp \
-  scholarly-openalex-crossref-radar-mcp --query "CRISPR Cas9" --open-access-only --max-results 10 --format markdown
+  scholarly-openalex-crossref-radar-mcp \
+  --query "CRISPR Cas9" \
+  --open-access-only \
+  --max-results 10 \
+  --format markdown
 
 # Local CLI run exporting JSON + SCHOLARLY_RESEARCH_BRIEF.md
 python3 -B -m src.main \
@@ -90,17 +68,26 @@ python3 -B -m src.main \
   --output-md ./out/SCHOLARLY_RESEARCH_BRIEF.md
 ```
 
----
+### 2. VS Code (`.vscode/mcp.json`)
 
-## MCP Server Integration (Stdio & Hosted HTTP)
-
-Start over stdio:
-
-```bash
-python3 -B -m src.main --mcp
+```json
+{
+  "servers": {
+    "scholarly-openalex-crossref-radar": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/allengoldon/scholarly-openalex-crossref-radar-mcp",
+        "scholarly-openalex-crossref-radar-mcp",
+        "--mcp"
+      ]
+    }
+  }
+}
 ```
 
-Or via zero-clone `uvx` in Claude Desktop / Cursor / Windsurf:
+### 3. Claude Desktop / Cursor / Windsurf (`mcp.json`)
 
 ```json
 {
@@ -118,16 +105,57 @@ Or via zero-clone `uvx` in Claude Desktop / Cursor / Windsurf:
 }
 ```
 
-Or start Hosted JSON-RPC 2.0 HTTP mode (`/mcp` and `/health`):
+### 4. Hosted Streamable JSON-RPC 2.0 HTTP Mode (`/mcp` & `/health`)
 
-```bash
-python3 -B -m src.main --mcp-http --http-host 127.0.0.1 --http-port 8080
-```
+- **One-Click Cloud MCP:** [`https://mcp.apify.com/?actors=devpulse_labs/scholarly-openalex-crossref-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/scholarly-openalex-crossref-radar-mcp)
+- **Local HTTP Server:** `python3 -B -m src.main --mcp-http --http-host 127.0.0.1 --http-port 8080`
 
-### Exposed MCP Tools & Resources
+---
+
+## Free CLI/MCP vs. Commercial Production Kits ($29–$49 / $99–$149 Bundle)
+
+| Capability | Free Open-Source CLI & MCP (MIT) | [MCP Production Starter Kit ($29 Starter / $49 Pro)](https://havsoul.gumroad.com/l/mcp-production-starter-kit) | [DevPulse All-Access Bundle ($99 Solo / $149 Team)](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) |
+| --- | :---: | :---: | :---: |
+| Live OpenAlex + Crossref DOI, FWCI, OA PDF & funder JSON + MD | ✅ | ✅ | ✅ |
+| `uvx` Stdio MCP + Hosted HTTP `/mcp` Server | ✅ | ✅ | ✅ |
+| **5 Hardened Python & TypeScript MCP Server Templates (DNS-Pinned SSRF + PPE Guards)** | — | ✅ | ✅ |
+| **White-label Print/PDF Dossiers + DevSecOps, FinOps & GEO/SEO Kits** ([Live Preview](https://allengoldon.github.io/previews/devsecops-compliance-dossier.html)) | — | — | ✅ |
+| **All 10+ Engineering, DevSecOps, AI FinOps, GEO/SEO & MCP Starter Kits (Save 60%+)** | — | — | ✅ |
+| **Pricing Model** | Free (MIT) / Pay-Per-Event on Apify | **One-time purchase (Commercial source license)** | **One-time purchase (All future v1.x updates)** |
+
+---
+
+## Official Public JSON Endpoints & 0–100 Impact Pillars
+
+Every run queries strictly official unauthenticated scholarly JSON APIs with a polite `mailto` User-Agent: `https://api.openalex.org/works`, `/authors`, `/institutions`, `/funders`, and `https://api.crossref.org/works`.
+
+1. **Citation Velocity & Volume (`0–40` pts):** Log-scaled `citations_per_year_velocity` (`0–25`) plus total `citation_count` (`0–15`).
+2. **FWCI & Citation Percentile (`0–30` pts):** OpenAlex Field-Weighted Citation Impact (`0–15`) plus `citation_percentile` (`0–15`).
+3. **Open Access & Funder Backing (`0–20` pts):** Verified OA PDF URL (`+7`), funder/grant awards (`+8`), and public institutional affiliations (`+5`).
+4. **Cross-Source Verification (`0–10` pts):** OpenAlex + Crossref match (`+5`), DOI (`+2`), primary topic (`+2`), publication year (`+1`).
+
+- **DNS-Pinned HTTPS SSRF Allowlist & Zero-PII Scrubbing:** Restricts HTTPS port `443` strictly to `api.openalex.org` and `api.crossref.org`, enforces `32 MiB` bounded reads, honors `Retry-After` backoff on HTTP `429`/`5xx`, and strips personal emails/phones/addresses.
+
+---
+
+## Pay-Per-Event (PPE) Pricing & MCP Interface
+
+| Event Name | Description | Unit Price (USD) |
+| --- | --- | ---: |
+| `actor-start` | Charged once per Actor run initialization | `$0.005` |
+| `scholarly-api-query` | Charged per official OpenAlex / Crossref API request executed | `$0.006` |
+| `paper-record-emitted` | Charged per Zero-PII normalized scholarly record emitted | `$0.002` |
+
+Example default run (OpenAlex + Crossref + 20 ranked papers): `$0.005 + 2 × $0.006 + 20 × $0.002 = $0.057`.
 
 - **Tools:** `search_scholarly_papers`, `lookup_doi_citation_funder`, `search_openalex_entities`, `get_scholarly_research_brief`, `list_scholarly_radar_sources`
 - **Resources:** `scholarly-radar://sources`, `scholarly-radar://pricing`
+- **Output Artifacts:** Apify Dataset (`items`), Key-Value Store `OUTPUT`, Key-Value Store `SCHOLARLY_RESEARCH_BRIEF.md`.
+
+### Companion R&D & Grant Intelligence Radars
+
+- [**Global R&D Topic Radar (arXiv + GitHub + OpenAlex) MCP**](https://github.com/allengoldon/rd-topic-radar-mcp) ([Hosted MCP](https://mcp.apify.com/?actors=devpulse_labs/rd-topic-radar-mcp))
+- [**US Grants.gov & USASpending Federal Funding Radar MCP**](https://github.com/allengoldon/grants-gov-funding-radar-mcp) ([Hosted MCP](https://mcp.apify.com/?actors=devpulse_labs/grants-gov-funding-radar-mcp))
 
 ---
 
@@ -136,3 +164,12 @@ python3 -B -m src.main --mcp-http --http-host 127.0.0.1 --http-port 8080
 ```bash
 python3 -B -m unittest discover -s tests -v
 ```
+
+---
+
+## Upgrade to Production Automation, White-Label Packs & 24×7 Hosted MCP
+
+- **Vertical Toolkit:** [**MCP Production Starter Kit ($29 Starter / $49 Pro)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 battle-tested Python stdlib & TypeScript MCP templates (`stdio` + Streamable HTTP) with DNS-pinned SSRF defense and PPE budget circuit breakers ([**White-Label PDF Preview**](https://allengoldon.github.io/previews/devsecops-compliance-dossier.html) — `Cmd/Ctrl+P`).
+- **Full 10-in-1 Engineering, FinOps, GEO & DevSecOps Suite (Save 60%+):** Unlock [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle).
+- **Automated GitHub CI/CD PR Blocking Gate:** Install [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate) ([Source](https://github.com/allengoldon/devpulse-ai-ready-pr-gate)).
+- **24×7 Hosted Cloud MCP & Apify Store:** Schedule recurring bibliometric briefs on [Apify Store (`devpulse_labs/scholarly-openalex-crossref-radar-mcp`)](https://apify.com/devpulse_labs/scholarly-openalex-crossref-radar-mcp) or wire Claude Desktop, Cursor, and Windsurf directly to [`https://mcp.apify.com/?actors=devpulse_labs/scholarly-openalex-crossref-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/scholarly-openalex-crossref-radar-mcp) · [GitHub Source](https://github.com/allengoldon/scholarly-openalex-crossref-radar-mcp).

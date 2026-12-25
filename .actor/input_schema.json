@@ -1,5 +1,5 @@
 {
-  "title": "Zero-CAPTCHA Scholarly OpenAlex & Crossref Radar Input",
+  "title": "Zero-Config Scholarly OpenAlex & Crossref Radar Input",
   "description": "Query official unauthenticated scholarly JSON APIs (OpenAlex /works, /authors, /institutions, /funders and Crossref /works) to normalize DOI, citations, citation velocity, FWCI/percentile impact score, open-access PDF URL, primary topic, funder grants, and institutional affiliations with Zero-PII compliance.",
   "type": "object",
   "schemaVersion": 1,

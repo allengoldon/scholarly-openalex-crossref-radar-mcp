@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "scholarly-openalex-crossref-radar-mcp"
 version = "0.1.0"
-description = "Zero-CAPTCHA Academic Papers, Citations, FWCI, Open-Access PDF & Funder Radar querying official OpenAlex and Crossref APIs with Zero-PII institutional normalization and Hosted/Stdio MCP support."
+description = "Zero-config Academic Papers, Citations, FWCI, Open-Access PDF & Funder Radar querying official OpenAlex and Crossref APIs with Zero-PII institutional normalization and Hosted/Stdio MCP support."
 readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "MIT"}

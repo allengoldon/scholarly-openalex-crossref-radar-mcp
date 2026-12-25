@@ -31,7 +31,7 @@ TOOL_DEFINITIONS: List[Dict[str, Any]] = [
         "name": "search_scholarly_papers",
         "description": (
             "Query official unauthenticated scholarly JSON APIs (OpenAlex /works and Crossref /works) "
-            "with Zero-CAPTCHA, DNS-pinned HTTPS SSRF protection, and Zero-PII institutional scrubbing. "
+            "with zero API keys, DNS-pinned HTTPS SSRF protection, and Zero-PII institutional scrubbing. "
             "Normalizes DOI, title, publication year, citation count, citations-per-year velocity, FWCI, "
             "citation percentile, 0-100 impact score, open-access PDF URL, primary topic, funder grants, "
             "and public institutional affiliations."
